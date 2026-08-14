@@ -93,30 +93,55 @@ export default function WarrantiesPage() {
   };
 
   const handleSendEmailReminder = async (warranty: Warranty) => {
-    try {
-      const customResendKey = typeof window !== 'undefined' ? localStorage.getItem('wv_resend_api_key') : undefined;
+  try {
+    const supabase = createClient();
 
-      const res = await fetch('/api/send-reminder', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userEmail: 'user@example.com',
-          warranty,
-          resendApiKey: customResendKey,
-        }),
-      });
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
-      const json = await res.json();
-      if (json.success) {
-        setNotification(
-          `Reminder dispatched! ${json.result.simulated ? '(Simulated Mode)' : 'Email sent via Resend API.'}`
-        );
-        setTimeout(() => setNotification(null), 4000);
-      }
-    } catch (e) {
-      console.error('Email alert trigger error:', e);
+    if (!user?.email) {
+      setNotification('Unable to find your logged-in email.');
+      setTimeout(() => setNotification(null), 4000);
+      return;
     }
-  };
+
+    const res = await fetch('/api/send-reminder', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        userEmail: user.email,
+        warranty,
+      }),
+    });
+
+    const json = await res.json();
+
+    if (!res.ok || !json.success) {
+      throw new Error(
+        json.error || 'Failed to send warranty reminder.'
+      );
+    }
+
+    setNotification(
+      `Email sent successfully to ${user.email}.`
+    );
+
+    setTimeout(() => setNotification(null), 5000);
+  } catch (error) {
+    console.error('Email alert trigger error:', error);
+
+    setNotification(
+      error instanceof Error
+        ? error.message
+        : 'Failed to send email.'
+    );
+
+    setTimeout(() => setNotification(null), 5000);
+  }
+};
 
   // Filter & Sort Logic
   const filteredWarranties = warranties
