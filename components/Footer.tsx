@@ -1,114 +1,219 @@
 import Link from 'next/link';
-import { ShieldCheck, Mail, Lock, ExternalLink, Code2 } from 'lucide-react';
+import {
+  ShieldCheck,
+  Mail,
+  Lock,
+  ExternalLink,
+  ScanLine,
+  FileText,
+  BarChart3,
+} from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800/80 bg-[#070a11] text-slate-400 text-sm py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          {/* Brand Col */}
-          <div className="md:col-span-1 space-y-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 p-0.5">
-                <div className="w-full h-full bg-[#090d16] rounded-[6px] flex items-center justify-center">
-                  <ShieldCheck className="w-4 h-4 text-cyan-400" />
-                </div>
+    <footer className="border-t border-[#DCE3D6] bg-[#F1EEE3] py-14 text-[#687468]">
+
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+
+        {/* Main Footer */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
+
+          {/* Brand */}
+          <div className="space-y-5 md:col-span-1">
+
+            <Link
+              href="/"
+              className="group flex items-center gap-2.5"
+            >
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#C9D6C3] bg-[#E5EDE0] shadow-sm transition-all group-hover:bg-[#DCE7D6]">
+                <ShieldCheck className="h-4.5 w-4.5 text-[#60765A]" />
               </div>
-              <span className="font-bold text-white text-base tracking-tight">
-                Warranty<span className="text-cyan-400">Vault</span> AI
+
+              <span className="text-base font-bold tracking-tight text-[#29382D]">
+                Warranty
+                <span className="text-[#71866B]">Wise</span>
+              </span>
+
+              <span className="rounded-md border border-[#CBD8C5] bg-[#E8EFE3] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-[#61765B]">
+                AI
               </span>
             </Link>
-            <p className="text-slate-400 text-xs leading-relaxed">
-              Next-gen automated warranty tracker powered by Groq Vision AI, Supabase RLS security, and Resend email alerts. Never lose another claim again.
+
+            <p className="max-w-xs text-xs leading-6 text-[#748075]">
+              Your digital home for warranty cards, invoices, product
+              information, and expiry reminders. Keep everything important
+              in one secure place.
             </p>
-            <div className="flex items-center gap-3 pt-2">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                <span>Supabase Live</span>
+
+            {/* Status */}
+            <div className="flex flex-wrap items-center gap-2">
+
+              <div className="flex items-center gap-2 rounded-full border border-[#D3DED0] bg-[#E8EFE3] px-3 py-1.5 text-[10px] font-semibold text-[#61765B]">
+                <div className="h-1.5 w-1.5 rounded-full bg-[#71866B]" />
+                Secure Storage
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs">
-                <span>Groq Vision Llama-3.2</span>
+
+              <div className="flex items-center gap-2 rounded-full border border-[#DDDCCF] bg-[#F8F5EB] px-3 py-1.5 text-[10px] font-semibold text-[#777D6F]">
+                AI Powered
               </div>
+
             </div>
+
           </div>
 
-          {/* Column 2: Navigation */}
+          {/* Product */}
           <div>
-            <h4 className="font-semibold text-slate-200 text-xs uppercase tracking-wider mb-4">
-              Product Links
+
+            <h4 className="mb-5 text-xs font-bold uppercase tracking-wider text-[#455445]">
+              WarrantyWise
             </h4>
-            <ul className="space-y-2.5 text-xs">
+
+            <ul className="space-y-3 text-xs">
+
               <li>
-                <Link href="/dashboard" className="hover:text-cyan-400 transition-colors">
-                  Analytics Dashboard
+                <Link
+                  href="/dashboard"
+                  className="flex items-center gap-2 transition-colors hover:text-[#52694F]"
+                >
+                  <BarChart3 className="h-3.5 w-3.5 text-[#7D8E78]" />
+                  Dashboard
                 </Link>
               </li>
+
               <li>
-                <Link href="/warranties" className="hover:text-cyan-400 transition-colors">
-                  Warranty Inventory (CRUD)
+                <Link
+                  href="/warranties"
+                  className="flex items-center gap-2 transition-colors hover:text-[#52694F]"
+                >
+                  <FileText className="h-3.5 w-3.5 text-[#7D8E78]" />
+                  My Warranties
                 </Link>
               </li>
+
               <li>
-                <Link href="/settings" className="hover:text-cyan-400 transition-colors">
-                  API Keys & Setup Configurator
+                <Link
+                  href="/login"
+                  className="flex items-center gap-2 transition-colors hover:text-[#52694F]"
+                >
+                  <Lock className="h-3.5 w-3.5 text-[#7D8E78]" />
+                  Sign In
                 </Link>
               </li>
+
               <li>
-                <Link href="/login" className="hover:text-cyan-400 transition-colors">
-                  Supabase Authentication
+                <Link
+                  href="/signup"
+                  className="flex items-center gap-2 transition-colors hover:text-[#52694F]"
+                >
+                  <ScanLine className="h-3.5 w-3.5 text-[#7D8E78]" />
+                  Get Started
                 </Link>
               </li>
+
             </ul>
+
           </div>
 
-          {/* Column 3: Mandatory Tech Specs */}
+          {/* Features */}
           <div>
-            <h4 className="font-semibold text-slate-200 text-xs uppercase tracking-wider mb-4">
-              Tech Stack & APIs
+
+            <h4 className="mb-5 text-xs font-bold uppercase tracking-wider text-[#455445]">
+              Features
             </h4>
-            <ul className="space-y-2.5 text-xs">
-              <li className="flex items-center gap-2 text-slate-400">
-                <Lock className="w-3.5 h-3.5 text-cyan-400" />
-                Supabase Auth & RLS Database
+
+            <ul className="space-y-3 text-xs">
+
+              <li className="flex items-center gap-2">
+                <ScanLine className="h-3.5 w-3.5 text-[#7D8E78]" />
+                AI Warranty Scanner
               </li>
-              <li className="flex items-center gap-2 text-slate-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-                Groq Vision Llama 3.2 OCR
+
+              <li className="flex items-center gap-2">
+                <FileText className="h-3.5 w-3.5 text-[#7D8E78]" />
+                Digital Warranty Vault
               </li>
-              <li className="flex items-center gap-2 text-slate-400">
-                <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                Resend Automated Email Alerts
+
+              <li className="flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5 text-[#7D8E78]" />
+                Expiry Email Reminders
               </li>
-              <li className="flex items-center gap-2 text-slate-400">
-                <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
-                Recharts Analytics & Shadcn UI
+
+              <li className="flex items-center gap-2">
+                <BarChart3 className="h-3.5 w-3.5 text-[#7D8E78]" />
+                Warranty Analytics
               </li>
+
             </ul>
+
           </div>
 
-          {/* Column 4: Quick Guide */}
+          {/* Technology */}
           <div>
-            <h4 className="font-semibold text-slate-200 text-xs uppercase tracking-wider mb-4">
-              Developer Tip
+
+            <h4 className="mb-5 text-xs font-bold uppercase tracking-wider text-[#455445]">
+              Technology
             </h4>
-            <p className="text-slate-400 text-xs leading-relaxed mb-3">
-              Disable <strong>Confirm Email</strong> in Supabase Auth settings while developing for seamless 1-click registration.
-            </p>
-            <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400">
-              <code>Authentication &rarr; Providers &rarr; Email &rarr; Off</code>
-            </div>
+
+            <ul className="space-y-3 text-xs">
+
+              <li className="flex items-center gap-2">
+                <Lock className="h-3.5 w-3.5 text-[#71866B]" />
+                Supabase Authentication
+              </li>
+
+              <li className="flex items-center gap-2">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#71866B]" />
+                Supabase RLS & Storage
+              </li>
+
+              <li className="flex items-center gap-2">
+                <ScanLine className="h-3.5 w-3.5 text-[#71866B]" />
+                Groq Vision AI
+              </li>
+
+              <li className="flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5 text-[#71866B]" />
+                Resend Email Alerts
+              </li>
+
+              <li className="flex items-center gap-2">
+                <BarChart3 className="h-3.5 w-3.5 text-[#71866B]" />
+                Recharts Analytics
+              </li>
+
+            </ul>
+
           </div>
+
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <p>© {new Date().getFullYear()} WarrantyVault AI. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span className="text-slate-500">Protected Routes Enforced</span>
-            <span className="text-slate-500">&bull;</span>
-            <span className="text-slate-500">Supabase Storage Receipts</span>
+        {/* Bottom */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#D8DED2] pt-7 text-xs sm:flex-row">
+
+          <p className="text-[#7B857A]">
+            © {new Date().getFullYear()} WarrantyWise. All rights reserved.
+          </p>
+
+          <div className="flex items-center gap-5 text-[#899288]">
+
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#71866B]" />
+              Secure & Private
+            </span>
+
+            <span className="hidden text-[#C1C8BD] sm:inline">
+              •
+            </span>
+
+            <span className="flex items-center gap-1.5">
+              <ExternalLink className="h-3.5 w-3.5 text-[#71866B]" />
+              Digital Warranty Vault
+            </span>
+
           </div>
+
         </div>
+
       </div>
     </footer>
   );
